@@ -17,6 +17,16 @@ html_to_pdf() {
 }
 
 if echo "$CHANGED_HTML" | grep -q "sef-kloninger-resume\.html"; then
+  # Stamp the resume with the current month/year (format: "June 2026").
+  RESUME_HTML="$REPO_ROOT/sef-kloninger-resume.html"
+  TODAY=$(date "+%B %Y")
+  CURRENT=$(sed -n 's|.*<p class="version">\(.*\)</p>.*|\1|p' "$RESUME_HTML")
+  if [ "$CURRENT" != "$TODAY" ]; then
+    echo "pre-commit: updating resume date: $CURRENT -> $TODAY"
+    sed -i '' "s|<p class=\"version\">.*</p>|<p class=\"version\">$TODAY</p>|" "$RESUME_HTML"
+    git add sef-kloninger-resume.html
+  fi
+
   echo "pre-commit: regenerating sef-kloninger-resume.pdf..."
   html_to_pdf "$REPO_ROOT/sef-kloninger-resume.html" "$REPO_ROOT/sef-kloninger-resume.pdf"
   git add sef-kloninger-resume.pdf

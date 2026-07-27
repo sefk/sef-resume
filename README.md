@@ -25,10 +25,12 @@ Steps to use this repo:
 ## Publish
 
 1. Edit `sef-kloninger-resume.html`
-2. `git commit` — the pre-commit hook automatically regenerates and stages the PDF
+2. `git commit` — the pre-commit hook stamps the resume with the current month
+   and year (the `p.version` line, e.g. "June 2026"), then regenerates and stages
+   the PDF
 3. `git push`
 
-The PDF stays in sync automatically. If `RESUME_ADDRESS` is not set, the hook will
+The date and PDF stay in sync automatically. If `RESUME_ADDRESS` is not set, the hook will
 warn but still commit the main PDF.
 
 ## Makefile targets

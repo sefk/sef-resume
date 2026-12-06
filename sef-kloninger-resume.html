@@ -116,6 +116,49 @@
       text-align: right;
     }
 
+    /* ---- Small screens: stack the label column above its content ---- */
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 0 0.75rem;
+      }
+
+      .resume-header,
+      .resume-section {
+        grid-template-columns: 1fr;
+      }
+
+      .resume-header > div:empty {
+        display: none;
+      }
+
+      .name {
+        font-size: 1.9rem;
+      }
+
+      .contact {
+        margin-top: 0.5rem;
+      }
+
+      .section-label {
+        margin-bottom: 0.3rem;
+      }
+
+      /* Let title/city and title/date pairs wrap instead of colliding */
+      .job-header,
+      .job-title-row {
+        flex-wrap: wrap;
+        column-gap: 1rem;
+      }
+
+      ul {
+        padding-left: 1.2rem;
+      }
+
+      ul.three-col {
+        columns: 2;
+      }
+    }
+
     /* ---- Print Overrides ---- */
     @media print {
       body {
